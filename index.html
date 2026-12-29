@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>野柳女王頭｜3D 互動導覽</title>
+<meta name="description" content="用真實地形走進野柳地質公園：看懂女王頭怎麼來、走遍三個園區的奇岩，再查票價、交通、入園規範與必拍角度。含臺灣語音導覽。">
+<meta name="theme-color" content="#0d3a4c">
+<meta property="og:title" content="野柳女王頭｜3D 互動導覽">
+<meta property="og:description" content="走進野柳岬，近看四千歲的女王頭。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://isvincent.github.io/3D-YehliuQueenHead/icons/cover.jpg">
+<meta property="og:url" content="https://isvincent.github.io/3D-YehliuQueenHead/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas id="gl" aria-label="3D 場景，可拖曳旋轉與縮放"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<main id="app"></main>
+<div id="load">場景載入中</div>
+<div id="nogl" hidden>這個瀏覽器無法顯示 3D 畫面。請開啟硬體加速，或改用最新版 Chrome、Edge、Safari 或 Firefox。</div>
+<noscript><div id="load">這個網站需要啟用 JavaScript 才能顯示 3D 導覽。</div></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

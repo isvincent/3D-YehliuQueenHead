@@ -1,0 +1,8 @@
+// 由 tools/release.py 產生，請勿手改
+const V = 'yehliu-queen-3d-316c83f2bc', FILES = ["./", "css/core.css", "css/theme.css", "data/cape.bin", "data/coast.bin", "data/coast.webp", "data/geo.json", "fonts/sans.woff2", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable.png", "icons/icon.svg", "index.html", "js/content.js", "js/core/audio.js", "js/core/boot.js", "js/core/chart.js", "js/core/kit.js", "js/core/people.js", "js/core/physics.js", "js/core/props.js", "js/core/stage.js", "js/core/tour.js", "js/core/ui.js", "js/main.js", "js/scenes/cape.js", "js/scenes/gate.js", "js/scenes/harbor.js", "js/scenes/kitx.js", "js/scenes/lab.js", "js/scenes/land.js", "js/scenes/map.js", "js/scenes/rocks.js", "manifest.webmanifest", "vendor/gsap.js", "vendor/rapier.js", "vendor/three.js", "vendor/tone.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('yehliu-queen-3d-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(caches.open(V).then(async c => { const nav = e.request.mode === 'navigate', hit = await c.match(nav ? './' : e.request, { ignoreSearch: true }); if (hit) return hit; try { return await fetch(e.request); } catch { return nav ? c.match('./') : Response.error(); } }));
+});
